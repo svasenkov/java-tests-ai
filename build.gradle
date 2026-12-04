@@ -1,0 +1,31 @@
+plugins {  // плагины сборки
+    id 'java-library'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)  // версия JDK — пин SSOT
+    }
+}
+
+repositories {  // откуда тянуть зависимости
+    mavenCentral()
+}
+
+dependencies {  // тестовые зависимости
+    testImplementation(
+            "com.codeborne:selenide:7.19.0",
+            "org.seleniumhq.selenium:selenium-java:4.52.0",
+            "org.junit.jupiter:junit-jupiter:6.1.3")
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'  // исходники в UTF-8
+}
+
+test {  // таск прогона: раннер, агент, логи, отчёты
+    useJUnitPlatform()  // раннер JUnit Platform
+    reports.html.required = true  // явная настройка HTML-отчёта
+    reports.junitXml.required = true
+}
